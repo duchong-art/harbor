@@ -1,0 +1,15 @@
+{
+  "name": "harbor",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "setup": "npm --prefix web install",
+    "dev": "concurrently -n up1,up2,up3,api,web -c green,green,green,cyan,magenta \"python3 upstreams/weather_server.py\" \"python3 upstreams/orders_server.py\" \"python3 upstreams/kb_server.py\" \"bash -c 'cd backend && mvn -q spring-boot:run'\" \"npm --prefix web run dev\"",
+    "test": "bash -c 'cd backend && mvn -q test'",
+    "typecheck": "npm --prefix web run typecheck",
+    "build": "npm --prefix web run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
